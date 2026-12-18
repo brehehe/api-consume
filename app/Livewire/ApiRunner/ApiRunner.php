@@ -70,7 +70,9 @@ class ApiRunner extends Component
 
     public function createCollection()
     {
-        $this->validate();
+        $this->validate([
+            'newItemName' => 'required|min:1|max:255',
+        ]);
 
         ApiCollection::create([
             'workspace_id' => $this->workspace->id,
@@ -93,7 +95,9 @@ class ApiRunner extends Component
 
     public function createRequest()
     {
-        $this->validate();
+        $this->validate([
+            'newItemName' => 'required|min:1|max:255',
+        ]);
 
         $request = ApiRequest::create([
             'workspace_id' => $this->targetParentId ? null : $this->workspace->id,
@@ -464,6 +468,13 @@ class ApiRunner extends Component
         $environment = ApiEnvironment::findOrFail($environmentId);
         $environment->activate();
         $this->loadEnvironments();
+    }
+
+    public function quickEditEnvironment($environmentId)
+    {
+        $this->loadEnvironments();
+        $this->showEnvironmentModal = true;
+        $this->editEnvironment($environmentId);
     }
 
     public function createEnvironment()

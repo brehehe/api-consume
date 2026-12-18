@@ -38,18 +38,30 @@
 
                     @if($environments && $environments->count() > 0)
                         @foreach($environments as $env)
-                            <button
-                                wire:click="selectEnvironment('{{ $env->id }}')"
-                                @click="open = false"
-                                class="w-full text-left px-3 py-2 text-sm hover:bg-slate-700 transition-colors flex items-center justify-between {{ $activeEnvironment && $activeEnvironment->id === $env->id ? 'bg-slate-700/50 text-blue-400' : 'text-slate-300' }}"
-                            >
-                                <span>{{ $env->name }}</span>
-                                @if($activeEnvironment && $activeEnvironment->id === $env->id)
-                                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            <div class="group flex items-center w-full hover:bg-slate-700 transition-colors">
+                                <button
+                                    wire:click="selectEnvironment('{{ $env->id }}')"
+                                    @click="open = false"
+                                    class="flex-1 text-left px-3 py-2 text-sm flex items-center justify-between {{ $activeEnvironment && $activeEnvironment->id === $env->id ? 'bg-slate-700/50 text-blue-400' : 'text-slate-300 group-hover:text-slate-200' }}"
+                                >
+                                    <span>{{ $env->name }}</span>
+                                    @if($activeEnvironment && $activeEnvironment->id === $env->id)
+                                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    @endif
+                                </button>
+                                <button
+                                    wire:click="quickEditEnvironment('{{ $env->id }}')"
+                                    @click="open = false"
+                                    class="p-1.5 mr-1 text-slate-500 hover:text-white hover:bg-slate-600 rounded transition-all opacity-0 group-hover:opacity-100"
+                                    title="Edit Environment"
+                                >
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                     </svg>
-                                @endif
-                            </button>
+                                </button>
+                            </div>
                         @endforeach
                         <div class="border-t border-slate-700 my-1"></div>
                     @else
